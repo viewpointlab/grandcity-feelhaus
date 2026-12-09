@@ -335,7 +335,12 @@
       zoomToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
       zoomToggle.textContent = on ? '원래 크기' : '확대 2×';
       var fig = zi.closest('figure');
-      if (on && fig) { fig.scrollLeft = Math.max(0, (zi.clientWidth - fig.clientWidth) / 2); }
+      if (on && fig) {
+        fig.scrollLeft = Math.max(0, (zi.clientWidth - fig.clientWidth) / 2);
+        fig.scrollTop = Math.max(0, (zi.clientHeight - fig.clientHeight) / 2);
+      } else if (fig) {
+        fig.scrollLeft = 0; fig.scrollTop = 0;
+      }
     });
   }
 
