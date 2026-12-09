@@ -18,7 +18,7 @@
 <meta name="twitter:image" content="https://viewpointlab.github.io/grandcity-feelhaus/og.jpg">
 <link rel="canonical" href="https://viewpointlab.github.io/grandcity-feelhaus/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a1526'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23c9a45c' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -83,10 +83,10 @@
       </span>
     </a>
     <ul class="hero__badges">
-      <li><b>1,534</b>세대</li>
-      <li>지하2~지상28층 · <b>14</b>개동</li>
+      <li><b data-count="1534">1,534</b>세대</li>
+      <li>지하2~지상28층 · <b data-count="14">14</b>개동</li>
       <li>입주예정 <b>2029.8</b></li>
-      <li>세대당 주차 <b>1.45</b>대</li>
+      <li>세대당 주차 <b data-count="1.45" data-dec="2">1.45</b>대</li>
     </ul>
     <div class="hero__cta">
       <button class="btn btn--gold btn--lg" type="button" data-reg-open>관심고객 등록</button>
@@ -97,6 +97,20 @@
   <a class="hero__scroll" href="#numbers" aria-label="아래로">SCROLL<span></span></a>
 </section>
 
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    <div class="ticker__grp">
+      <span class="ticker__it">1,534세대 대단지</span>
+      <span class="ticker__it">KTX 천안아산역 차량 약 5분</span>
+      <span class="ticker__it">전용 84㎡ 4억 5,330만원부터</span>
+      <span class="ticker__it">20m 4레인 실내수영장</span>
+      <span class="ticker__it">커뮤니티 14종</span>
+      <span class="ticker__it">휴대지구 약 4,500세대</span>
+    </div>
+  </div>
+</div>
+
 <!-- NUMBERS -->
 <section class="sec sec--navy" id="numbers">
   <div class="wrap">
@@ -106,14 +120,14 @@
       <p class="sec__sub">분양가부터 입주 시기까지, 먼저 확인해야 할 숫자만 모았습니다.</p>
     </header>
     <div class="nums">
-      <div class="num"><b>1,534</b><span>총 세대수</span><em>분양 1,380 · 임대 154</em></div>
-      <div class="num"><b>4억 5,330<span class="num__u">만원~</span></b><span>전용 84㎡ 공급가</span><em>103㎡ 5억 3,840만원~</em></div>
-      <div class="num"><b>5<span class="num__u">분</span></b><span>KTX 천안아산역</span><em>차량 약 2.6km</em></div>
-      <div class="num"><b>28<span class="num__u">층</span></b><span>지하2~지상28층</span><em>14개동 · 남향 중심 배치</em></div>
+      <div class="num"><b data-count="1534">1,534</b><span>총 세대수</span><em>분양 1,380 · 임대 154</em></div>
+      <div class="num"><b data-count="5330" data-prefix="4억 ">4억 5,330<span class="num__u">만원~</span></b><span>전용 84㎡ 공급가</span><em>103㎡ 5억 3,840만원~</em></div>
+      <div class="num"><b data-count="5">5<span class="num__u">분</span></b><span>KTX 천안아산역</span><em>차량 약 2.6km</em></div>
+      <div class="num"><b data-count="28">28<span class="num__u">층</span></b><span>지하2~지상28층</span><em>14개동 · 남향 중심 배치</em></div>
       <div class="num"><b>2029.8</b><span>입주예정</span><em>중도금 6회 분납</em></div>
-      <div class="num"><b>1.45<span class="num__u">대</span></b><span>세대당 주차</span><em>총 2,245대</em></div>
-      <div class="num"><b>4<span class="num__u">레인</span></b><span>20m 실내수영장</span><em>수심 1.2~1.5m</em></div>
-      <div class="num"><b>14<span class="num__u">종</span></b><span>커뮤니티</span><em>피트니스·도서관·게스트하우스</em></div>
+      <div class="num"><b data-count="1.45" data-dec="2">1.45<span class="num__u">대</span></b><span>세대당 주차</span><em>총 2,245대</em></div>
+      <div class="num"><b data-count="4">4<span class="num__u">레인</span></b><span>20m 실내수영장</span><em>수심 1.2~1.5m</em></div>
+      <div class="num"><b data-count="14">14<span class="num__u">종</span></b><span>커뮤니티</span><em>피트니스·도서관·게스트하우스</em></div>
     </div>
     <div class="nums__cta">
       <button class="btn btn--gold btn--lg" type="button" data-reg-open>관심고객 등록</button>
@@ -729,6 +743,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="qa.js?v=9"></script>
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

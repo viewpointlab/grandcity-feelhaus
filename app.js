@@ -76,6 +76,124 @@
     targets.forEach(function (el) { io.observe(el); });
   }
 
+  /* ---------- number count-up (스크롤 진입 시 타라라락) ---------- */
+  (function () {
+    var els = $$('[data-count]');
+    if (!els.length) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) return;
+
+    function comma(s) { return s.replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+    function shape(el, v) {
+      var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+      var pre = el.getAttribute('data-prefix') || '';
+      return pre + comma(dec ? v.toFixed(dec) : String(Math.round(v)));
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        io.unobserve(el);
+        var node = el.__cnt;
+        if (!node) return;
+        var to = parseFloat(el.getAttribute('data-count')) || 0;
+        var dur = parseInt(el.getAttribute('data-dur') || '1350', 10);
+        var t0 = 0;
+        var finish = function () {
+          node.nodeValue = shape(el, to);
+          if (el.__fix) {
+            el.style.width = '';
+            el.style.display = '';
+            el.style.textAlign = '';
+            el.__fix = false;
+          }
+        };
+        requestAnimationFrame(function frame(ts) {
+          if (!t0) t0 = ts;
+          var p = Math.min(1, (ts - t0) / dur);
+          var k = 1 - Math.pow(1 - p, 5);   /* 부드럽게 빠져나가는 이징 */
+          if (p < 1) {
+            node.nodeValue = shape(el, to * k);
+            requestAnimationFrame(frame);
+          } else finish();
+        });
+      });
+    }, { threshold: 0.4, rootMargin: '0px 0px -6% 0px' });
+
+    els.forEach(function (el) {
+      var node = el.firstChild;
+      if (!node || node.nodeType !== 3 || isNaN(parseFloat(el.getAttribute('data-count')))) return;
+      /* 카드 밖(히어로 배지)에서는 글자 폭이 변해 줄이 밀리지 않도록 자리를 미리 잡아 둡니다 */
+      if (!el.closest || !el.closest('.num')) {
+        var w = el.getBoundingClientRect().width;
+        if (w > 0) {
+          el.style.display = 'inline-block';
+          el.style.width = Math.ceil(w) + 'px';
+          el.style.textAlign = 'right';
+          el.__fix = true;
+        }
+      }
+      el.__cnt = node;
+      node.nodeValue = shape(el, 0);   /* JS가 도는 동안에만 0에서 시작 */
+      io.observe(el);
+    });
+  })();
+
+  /* ---------- hero marquee ticker ---------- */
+  (function () {
+    var box = $('.ticker');
+    if (!box) return;
+    var track = $('.ticker__track', box);
+    var base = $('.ticker__grp', box);
+    if (!track || !base) return;
+
+    var source = $$('.ticker__it', base).map(function (el) { return el.cloneNode(true); });
+    if (!source.length) return;
+
+    function fill(group) {
+      group.innerHTML = '';
+      source.forEach(function (el) { group.appendChild(el.cloneNode(true)); });
+    }
+
+    function build() {
+      var vw = box.offsetWidth || window.innerWidth;
+      if (!vw) return;
+      fill(base);
+      var guard = 0;
+      while (base.getBoundingClientRect().width < vw && guard < 16) {
+        source.forEach(function (el) { base.appendChild(el.cloneNode(true)); });
+        guard++;
+      }
+      var twin = base.cloneNode(true);
+      track.innerHTML = '';
+      track.appendChild(base);
+      track.appendChild(twin);
+
+      var w = base.getBoundingClientRect().width;
+      if (!w) return;
+      var speed = 72; /* px / 초 — 너무 빠르지 않게 */
+      var dur = Math.max(22, w / speed);
+      box.style.setProperty('--dur', dur.toFixed(2) + 's');
+      box.style.setProperty('--shift', (-w).toFixed(2) + 'px');
+      box.classList.add('is-ready');
+    }
+
+    build();
+    window.addEventListener('load', function () {
+      box.classList.remove('is-ready');
+      build();
+    });
+    var rt = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () {
+        box.classList.remove('is-ready');
+        build();
+      }, 220);
+    }, { passive: true });
+  })();
+
   /* ---------- unit tabs ---------- */
   var UNITS = {
     '84a': { tag: '판상형 4Bay · 침실3 + 알파룸', name: '84<sup>A</sup>', ex: '84.7493', sup: '113.7053', py: '34.40', ctr: '173.5148', cnt: '626세대', sale: '분양 558', svc: '11.586평 (확장형)', w: '4.6m', note: '남동·남서향 배치. 프리미엄키친·더블팬트리 등 주방 특화 옵션을 선택할 수 있습니다.' },
