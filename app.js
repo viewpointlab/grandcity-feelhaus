@@ -141,7 +141,7 @@
       err.textContent = '';
       var when = date ? date.replace(/-/g, '.') : '미정';
       $('#regDoneP').innerHTML =
-        '<b>' + esc(name) + '</b>님, 감사합니다.<br>관심 평형 <b>' + esc(type) + '</b> · 희망 방문일 <b>' + when + '</b>로 확인했습니다.';
+        '<b>' + esc(name) + '</b>님, 남겨주신 내용을 확인했습니다.<br>관심 평형 <b>' + esc(type) + '</b> · 희망 방문일 <b>' + when + '</b>';
       openModal('modalReg');
       form.reset();
     });
