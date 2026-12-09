@@ -47,12 +47,11 @@
   var spyTick = false;
   function spy() {
     spyTick = false;
-    var off = (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hdr'), 10) || 80) + 60;
-    var y = window.scrollY + off;
+    var off = (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hdr'), 10) || 80) + 70;
     var cur = 'top';
     NAV_SECTIONS.forEach(function (pair) {
       var el = document.getElementById(pair[0]);
-      if (el && el.offsetTop <= y) cur = pair[1];
+      if (el && el.getBoundingClientRect().top <= off) cur = pair[1];
     });
     navLinks.forEach(function (a) {
       a.classList.toggle('is-cur', a.getAttribute('data-spy') === cur);
@@ -61,6 +60,8 @@
   window.addEventListener('scroll', function () {
     if (!spyTick) { spyTick = true; requestAnimationFrame(spy); }
   }, { passive: true });
+  window.addEventListener('resize', spy, { passive: true });
+  window.addEventListener('load', spy);
   spy();
 
   /* ---------- reveal ---------- */
