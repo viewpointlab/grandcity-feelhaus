@@ -311,8 +311,12 @@
   /* ---------- image zoom ---------- */
   function resetZoomBtn() {
     var zi = $('#zoomImg'), zb = $('[data-zoom-toggle]');
-    if (zi) zi.classList.remove('is-2x');
-    if (zb) zb.setAttribute('aria-pressed', 'false');
+    if (zi) {
+      zi.classList.remove('is-2x');
+      var fig0 = zi.closest('figure');
+      if (fig0) { fig0.scrollLeft = 0; fig0.scrollTop = 0; }
+    }
+    if (zb) { zb.setAttribute('aria-pressed', 'false'); zb.textContent = '확대 2×'; }
   }
   document.addEventListener('click', function (e) {
     var z = e.target.closest('.zoomable'); if (!z) return;
