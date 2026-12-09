@@ -243,6 +243,11 @@
     m.classList.remove('is-open'); m.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
     if (m.id === 'modalVideo') { var v = $('#modalVideoEl'); if (v) v.pause(); }
+    if (m.id === 'modalImg') {
+      var zi = $('#zoomImg'); if (zi) zi.classList.remove('is-2x');
+      var zb = $('[data-zoom-toggle]');
+      if (zb) { zb.setAttribute('aria-pressed', 'false'); zb.textContent = '확대 2×'; }
+    }
     if (m.id === 'modalReg') { /* keep values */ }
     if (lastFocus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
   }
@@ -304,13 +309,60 @@
   }
 
   /* ---------- image zoom ---------- */
+  function resetZoomBtn() {
+    var zi = $('#zoomImg'), zb = $('[data-zoom-toggle]');
+    if (zi) zi.classList.remove('is-2x');
+    if (zb) zb.setAttribute('aria-pressed', 'false');
+  }
   document.addEventListener('click', function (e) {
     var z = e.target.closest('.zoomable'); if (!z) return;
     e.preventDefault();
     $('#zoomImg').src = z.currentSrc || z.src;
     $('#zoomImg').alt = z.alt || '';
     $('#zoomCap').textContent = z.getAttribute('data-zoom') || '';
+    resetZoomBtn();
     openModal('modalImg');
+  });
+  var zoomToggle = $('[data-zoom-toggle]');
+  if (zoomToggle) {
+    zoomToggle.addEventListener('click', function () {
+      var zi = $('#zoomImg'); if (!zi) return;
+      var on = zi.classList.toggle('is-2x');
+      zoomToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+      zoomToggle.textContent = on ? '원래 크기' : '확대 2×';
+      var fig = zi.closest('figure');
+      if (on && fig) { fig.scrollLeft = Math.max(0, (zi.clientWidth - fig.clientWidth) / 2); }
+    });
+  }
+
+  /* ---------- 입지 개념도: 지구 선택 ---------- */
+  var mapInfo = $('#mapInfo');
+  var mapDesc = {
+    '휴대지구': '휴대지구 · 사업지(공동 1BL) · 4,626세대',
+    '세교지구': '세교지구 · 5,128세대 계획',
+    '신방신흥지구': '신방신흥지구 · 7,594세대 계획',
+    '탕정지구': '탕정지구 · 산업 배후 주거축',
+    '신방통정지구': '신방통정지구 · 신방신흥지구 인접 생활권'
+  };
+  function pickDistrict(name) {
+    if (!name) return;
+    $$('#mapRegion .gm-d').forEach(function (g) {
+      g.classList.toggle('is-on', g.getAttribute('data-name') === name);
+    });
+    $$('#mapRegion .chip').forEach(function (c) {
+      c.classList.toggle('is-on', c.getAttribute('data-dist') === name);
+    });
+    if (mapInfo) mapInfo.textContent = mapDesc[name] || name;
+  }
+  $$('#mapRegion .gm-d').forEach(function (g) {
+    var name = g.getAttribute('data-name');
+    g.addEventListener('click', function () { pickDistrict(name); });
+    g.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickDistrict(name); }
+    });
+  });
+  $$('#mapRegion .chip').forEach(function (c) {
+    c.addEventListener('click', function () { pickDistrict(c.getAttribute('data-dist')); });
   });
 
   /* ---------- video ---------- */

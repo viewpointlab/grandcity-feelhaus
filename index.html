@@ -18,7 +18,7 @@
 <meta name="twitter:image" content="https://viewpointlab.github.io/grandcity-feelhaus/og.jpg">
 <link rel="canonical" href="https://viewpointlab.github.io/grandcity-feelhaus/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a1526'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23c9a45c' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -243,9 +243,157 @@
       </article>
     </div>
 
-    <figure class="shot shot--dark shot--wide">
-      <img src="locmap.jpg" alt="휴대지구·세교지구·신방신흥지구 사업지 위치도" loading="lazy" decoding="async">
-      <figcaption>사업지 위치 · 휴대지구 4,626세대 / 세교지구 5,128세대 / 신방신흥지구 7,594세대</figcaption>
+    <figure class="mapcard" id="mapRegion">
+      <div class="mapcard__top">
+        <span class="mapcard__tag">광역 입지 개념도</span>
+        <div class="chips" role="group" aria-label="지구 선택">
+          <button type="button" class="chip is-on" data-dist="휴대지구">휴대지구 4,626</button>
+          <button type="button" class="chip" data-dist="세교지구">세교지구 5,128</button>
+          <button type="button" class="chip" data-dist="신방신흥지구">신방신흥 7,594</button>
+          <button type="button" class="chip" data-dist="탕정지구">탕정지구</button>
+        </div>
+      </div>
+      <div class="gmap__box">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" class="gmap gm-region" role="img" aria-labelledby="gmTitle gmDesc">
+<title id="gmTitle">천안아산역 그랑시티 필하우스 광역 입지 개념도</title>
+<desc id="gmDesc">KTX 천안아산역과 1호선 아산역, 탕정지구·휴대지구(사업지)·세교지구·신방신흥지구·신방통정지구, 광역복합환승센터의 위치를 나타낸 개념도입니다.</desc>
+<defs>
+  <radialGradient id="gmBg" cx="55%" cy="34%" r="88%">
+    <stop offset="0" stop-color="#132e4d"/>
+    <stop offset="52%" stop-color="#0b1c33"/>
+    <stop offset="100%" stop-color="#061020"/>
+  </radialGradient>
+  <linearGradient id="gmGold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#f4e3bb"/>
+    <stop offset="52%" stop-color="#d5af6b"/>
+    <stop offset="100%" stop-color="#a8843f"/>
+  </linearGradient>
+  <linearGradient id="gmDistFill" x1="0" y1="0" x2=".35" y2="1">
+    <stop offset="0" stop-color="#c9a45c" stop-opacity=".22"/>
+    <stop offset="100%" stop-color="#7fa8d0" stop-opacity=".06"/>
+  </linearGradient>
+  <linearGradient id="gmSiteFill" x1="0" y1="0" x2=".4" y2="1">
+    <stop offset="0" stop-color="#e6cf9b" stop-opacity=".45"/>
+    <stop offset="100%" stop-color="#c9a45c" stop-opacity=".12"/>
+  </linearGradient>
+  <linearGradient id="gmRiver" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#1b4d78" stop-opacity=".18"/>
+    <stop offset="30%" stop-color="#2f79b4" stop-opacity=".8"/>
+    <stop offset="100%" stop-color="#1b4d78" stop-opacity=".25"/>
+  </linearGradient>
+  <linearGradient id="gmPill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#122b48" stop-opacity=".97"/>
+    <stop offset="100%" stop-color="#0a1729" stop-opacity=".97"/>
+  </linearGradient>
+  <filter id="gmGlow" x="-70%" y="-70%" width="240%" height="240%">
+    <feGaussianBlur stdDeviation="10" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <pattern id="gmGrid" width="50" height="50" patternUnits="userSpaceOnUse">
+    <path d="M50 0H0v50" fill="none" stroke="#8fb4d8" stroke-opacity=".06" stroke-width="1"/>
+  </pattern>
+  <style>
+    .gm-d path{transition:stroke-opacity .25s,stroke-width .25s}
+    .gm-d:hover path,.gm-d:focus-visible path{stroke-opacity:.95;stroke-width:2.4}
+    .gm-d{outline:none;cursor:pointer}
+    .gm-pulse{animation:gmPulse 3.4s ease-out infinite;transform-origin:500px 566px}
+    @keyframes gmPulse{0%{opacity:.5;transform:scale(.55)}72%{opacity:0;transform:scale(1.5)}100%{opacity:0;transform:scale(1.5)}}
+    @media (prefers-reduced-motion:reduce){.gm-pulse{animation:none;opacity:.3}}
+  </style>
+</defs>
+
+<rect width="1000" height="800" fill="url(#gmBg)"/>
+<rect width="1000" height="800" fill="url(#gmGrid)"/>
+<g fill="none" stroke="#8fb4d8" stroke-opacity=".07" stroke-width="1">
+  <path d="M-20 96C150 52 320 116 470 98s300-64 550-24"/>
+  <path d="M-20 150C160 104 330 170 480 152s290-64 540-24"/>
+  <path d="M-20 700C150 658 320 722 470 704s310-64 550-30"/>
+</g>
+
+<!-- river -->
+<path d="M-30 396C170 372 300 402 432 424c130 22 288 2 598-16" fill="none" stroke="url(#gmRiver)" stroke-width="32" stroke-linecap="round"/>
+<text x="116" y="452" font-size="18" font-weight="700" fill="#a9c0d8" paint-order="stroke" stroke="#061020" stroke-width="3.5" stroke-linejoin="round">천안천 · 수변공원</text>
+
+<!-- 경부고속선 -->
+<path d="M502 20C490 140 480 250 470 330c-12 96-26 300-44 470" fill="none" stroke="url(#gmGold)" stroke-opacity=".7" stroke-width="3.6" stroke-dasharray="16 12"/>
+<text x="516" y="76" font-size="17" font-weight="700" fill="#e2d0a6" paint-order="stroke" stroke="#061020" stroke-width="3.5">↑ 서울·천안 방면</text>
+<text x="518" y="150" font-size="17" font-weight="700" fill="#a9c0d8" paint-order="stroke" stroke="#061020" stroke-width="3.5">경부고속선</text>
+
+<!-- 1호선 -->
+<path d="M-20 356C120 350 250 342 380 330c90-8 220-32 340-46s200-20 300-26" fill="none" stroke="#4b86d6" stroke-opacity=".85" stroke-width="4.2" stroke-linecap="round"/>
+<text x="46" y="344" font-size="17" font-weight="700" fill="#9dc0f0" paint-order="stroke" stroke="#061020" stroke-width="3.5">1호선</text>
+
+<!-- districts -->
+<g class="gm-d" data-name="탕정지구" data-desc="탕정지구 · 삼성 디스플레이 등 산업 배후 주거축" tabindex="0" role="button" aria-label="탕정지구">
+  <path d="M78 156 300 124 372 174 356 300 250 338 96 322 62 246Z" fill="url(#gmDistFill)" stroke="#c9a45c" stroke-opacity=".4" stroke-width="1.6"/>
+  <text x="112" y="238" font-size="29" font-weight="800" fill="#ffffff" paint-order="stroke" stroke="#061020" stroke-width="5" stroke-linejoin="round">탕정지구</text>
+  <text x="112" y="268" font-size="19" font-weight="700" fill="#d9c79c" paint-order="stroke" stroke="#061020" stroke-width="4" stroke-linejoin="round">삼성 디스플레이 배후</text>
+</g>
+
+<g class="gm-d" data-name="세교지구" data-desc="세교지구 · 5,128세대 계획" tabindex="0" role="button" aria-label="세교지구">
+  <path d="M96 502 268 470 320 512 306 660 200 706 96 668Z" fill="url(#gmDistFill)" stroke="#c9a45c" stroke-opacity=".4" stroke-width="1.6"/>
+  <text x="116" y="568" font-size="27" font-weight="800" fill="#ffffff" paint-order="stroke" stroke="#061020" stroke-width="5" stroke-linejoin="round">세교지구</text>
+  <text x="116" y="598" font-size="20" font-weight="700" fill="#d9c79c" paint-order="stroke" stroke="#061020" stroke-width="4" stroke-linejoin="round">5,128세대</text>
+</g>
+
+<g class="gm-d is-on" data-name="휴대지구" data-desc="휴대지구 · 사업지(공동 1BL) · 4,626세대" tabindex="0" role="button" aria-label="휴대지구 사업지">
+  <path d="M356 452 520 428 646 462 668 580 620 690 452 716 360 664 336 552Z" fill="url(#gmSiteFill)" stroke="#e6cf9b" stroke-opacity=".9" stroke-width="1.8"/>
+  <text x="378" y="500" font-size="29" font-weight="800" fill="#f6e5bd" paint-order="stroke" stroke="#061020" stroke-width="5" stroke-linejoin="round">휴대지구</text>
+</g>
+
+<g class="gm-d" data-name="신방신흥지구" data-desc="신방신흥지구 · 7,594세대 계획" tabindex="0" role="button" aria-label="신방신흥지구">
+  <path d="M726 396 902 358 962 424 944 552 812 594 726 528Z" fill="url(#gmDistFill)" stroke="#c9a45c" stroke-opacity=".4" stroke-width="1.6"/>
+  <text x="740" y="470" font-size="24" font-weight="800" fill="#ffffff" paint-order="stroke" stroke="#061020" stroke-width="5" stroke-linejoin="round">신방신흥지구</text>
+  <text x="740" y="498" font-size="19" font-weight="700" fill="#d9c79c" paint-order="stroke" stroke="#061020" stroke-width="4" stroke-linejoin="round">7,594세대</text>
+</g>
+
+<g class="gm-d" data-name="신방통정지구" data-desc="신방통정지구 · 신방신흥지구 인접 생활권" tabindex="0" role="button" aria-label="신방통정지구">
+  <path d="M846 630 946 606 976 664 950 726 858 742 828 690Z" fill="url(#gmDistFill)" stroke="#c9a45c" stroke-opacity=".4" stroke-width="1.6"/>
+  <text x="838" y="688" font-size="18" font-weight="800" fill="#ffffff" paint-order="stroke" stroke="#061020" stroke-width="4.5" stroke-linejoin="round">신방통정지구</text>
+</g>
+
+<!-- 변영대로 -->
+<path d="M470 330C482 396 500 440 512 470c14 34 6 62-12 96" fill="none" stroke="#e6cf9b" stroke-opacity=".5" stroke-width="2.4" stroke-dasharray="9 8"/>
+<text x="524" y="410" font-size="16.5" font-weight="700" fill="#a9c0d8" paint-order="stroke" stroke="#061020" stroke-width="3.5">변영대로</text>
+
+<!-- SITE -->
+<g>
+  <circle class="gm-pulse" cx="500" cy="566" r="42" fill="#e6cf9b" opacity=".5"/>
+  <circle cx="500" cy="566" r="27" fill="none" stroke="#e6cf9b" stroke-opacity=".5" stroke-width="1.5"/>
+  <circle cx="500" cy="566" r="12.5" fill="url(#gmGold)" stroke="#fff8e6" stroke-width="2.4"/>
+  <text x="500" y="636" font-size="23" font-weight="800" fill="#ffeec4" text-anchor="middle" paint-order="stroke" stroke="#061020" stroke-width="5" stroke-linejoin="round">SITE · 4,626세대</text>
+</g>
+
+<!-- KTX station -->
+<g>
+  <circle cx="470" cy="300" r="12" fill="#061020" stroke="#e6cf9b" stroke-width="4.5"/>
+  <circle cx="470" cy="300" r="4" fill="#e6cf9b"/>
+  <path d="M470 300h18" stroke="#e6cf9b" stroke-opacity=".7" stroke-width="1.6"/>
+  <rect x="490" y="278" width="238" height="44" rx="13" fill="url(#gmPill)" stroke="#c9a45c" stroke-opacity=".55" stroke-width="1.3"/>
+  <text x="609" y="307" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">KTX 천안아산역</text>
+  <circle cx="428" cy="324" r="7.4" fill="#0b1c33" stroke="#9dc0f0" stroke-width="3"/>
+  <text x="440" y="352" font-size="17" font-weight="700" fill="#cfe2ff" paint-order="stroke" stroke="#061020" stroke-width="3.5">1호선 아산역</text>
+</g>
+
+<!-- 환승센터 -->
+<g>
+  <path d="M724 190h222a13 13 0 0 1 13 13v48a13 13 0 0 1-13 13H724a13 13 0 0 1-13-13v-48a13 13 0 0 1 13-13Z" fill="url(#gmPill)" stroke="#c9a45c" stroke-opacity=".7" stroke-width="1.4"/>
+  <text x="830" y="217" font-size="17" font-weight="700" fill="#e6cf9b" text-anchor="middle">광역복합환승센터</text>
+  <text x="830" y="240" font-size="15" font-weight="700" fill="#a9c0d8" text-anchor="middle">2030년 준공 목표</text>
+  <path d="M710 236C660 256 600 280 486 296" fill="none" stroke="#c9a45c" stroke-opacity=".4" stroke-width="1.2" stroke-dasharray="5 5"/>
+</g>
+
+<g opacity=".7">
+  <path d="M936 78v42" stroke="#8fb4d8" stroke-opacity=".5" stroke-width="1.3"/>
+  <path d="M936 66l9 20h-18Z" fill="#e6cf9b"/>
+  <text x="936" y="142" font-size="15" font-weight="700" fill="#a9c0d8" text-anchor="middle">N</text>
+</g>
+<text x="36" y="772" font-size="15" font-weight="700" fill="#7e93ab">※ 개념도이며 실제 지형·축척과 다릅니다.</text>
+</svg>
+
+      </div>
+      <p class="mapcard__info" id="mapInfo" aria-live="polite">휴대지구 · 사업지(공동 1BL) · 4,626세대</p>
+      <figcaption class="mapcard__cap">지구를 눌러 위치를 확인하세요. 휴대지구 4,626세대 · 세교지구 5,128세대 · 신방신흥지구 7,594세대 계획.</figcaption>
     </figure>
   </div>
 </section>
@@ -265,7 +413,10 @@
     </figure>
 
     <figure class="shot shot--plain">
-      <img class="zoomable" src="siteplan.jpg" alt="천안아산역 그랑시티 필하우스 단지배치도" loading="lazy" decoding="async" data-zoom="단지배치도">
+      <picture>
+        <source srcset="siteplan.webp" type="image/webp">
+        <img class="zoomable" src="siteplan.jpg" alt="천안아산역 그랑시티 필하우스 단지배치도" width="2132" height="1565" loading="lazy" decoding="async" data-zoom="단지배치도">
+      </picture>
       <figcaption>단지배치도 · 이미지를 누르면 크게 볼 수 있습니다.</figcaption>
     </figure>
 
@@ -361,7 +512,8 @@
 
     <div class="unit" id="panel-unit" role="tabpanel" aria-labelledby="tab-84a">
       <figure class="unit__fig">
-        <img id="unitImg" class="zoomable" src="plan-84a.jpg" alt="84A 평면도" loading="lazy" decoding="async" data-zoom="84A 평면도">
+        <img id="unitImg" class="zoomable" src="plan-84a.jpg" alt="84A 평면도" width="2278" height="1624" loading="lazy" decoding="async" data-zoom="84A 평면도">
+        <span class="unit__hint">이미지를 누르면 확대</span>
       </figure>
       <div class="unit__info">
         <p class="unit__tag" id="unitTag">판상형 4Bay · 침실3 + 알파룸</p>
@@ -467,9 +619,156 @@
       <h2 class="sec__title">오시는 길</h2>
     </header>
 
-    <figure class="shot shot--dark shot--map">
-      <img class="zoomable" src="map-site.jpg" alt="현장 위치 약도" loading="lazy" decoding="async" data-zoom="현장 위치 약도">
-      <figcaption>약도 · SITE가 현장(아산 배방 휴대지구 공동 1BL)입니다. 견본주택은 천안 서북구 불당동 1413번지입니다.</figcaption>
+    <figure class="mapcard mapcard--route" id="mapRoute">
+      <div class="mapcard__badge">
+        <b>차량 약 5분</b>
+        <span>약 2.6km · 변영대로</span>
+      </div>
+      <div class="gmap__box">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" class="gmap gm-route" role="img" aria-labelledby="grTitle grDesc">
+<title id="grTitle">천안아산역 그랑시티 필하우스 오시는 길 약도</title>
+<desc id="grDesc">KTX 천안아산역에서 변영대로를 따라 휴대지구 사업지까지 차량 약 5분, 약 2.6km 거리를 나타낸 개념 약도입니다.</desc>
+<defs>
+  <radialGradient id="grBg" cx="44%" cy="38%" r="88%">
+    <stop offset="0" stop-color="#132e4d"/>
+    <stop offset="55%" stop-color="#0a1a30"/>
+    <stop offset="100%" stop-color="#050f1d"/>
+  </radialGradient>
+  <linearGradient id="grGold" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#f8ecca"/>
+    <stop offset="50%" stop-color="#dcb97a"/>
+    <stop offset="100%" stop-color="#b08c46"/>
+  </linearGradient>
+  <linearGradient id="grSite" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#e6cf9b" stop-opacity=".34"/>
+    <stop offset="100%" stop-color="#c9a45c" stop-opacity=".07"/>
+  </linearGradient>
+  <linearGradient id="grRiver" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#1b4d78" stop-opacity=".2"/>
+    <stop offset="40%" stop-color="#2f79b4" stop-opacity=".7"/>
+    <stop offset="100%" stop-color="#1b4d78" stop-opacity=".28"/>
+  </linearGradient>
+  <linearGradient id="grPill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#122b48" stop-opacity=".97"/>
+    <stop offset="100%" stop-color="#0a1729" stop-opacity=".97"/>
+  </linearGradient>
+  <filter id="grGlow" x="-80%" y="-80%" width="260%" height="260%">
+    <feGaussianBlur stdDeviation="7" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <pattern id="grGrid" width="50" height="50" patternUnits="userSpaceOnUse">
+    <path d="M50 0H0v50" fill="none" stroke="#8fb4d8" stroke-opacity=".055" stroke-width="1"/>
+  </pattern>
+  <path id="grRoute" d="M382 200C392 240 400 282 424 310c22 26 58 42 94 58 42 18 78 34 108 56"/>
+  <style>
+    .gr-flow{stroke-dasharray:54 320;animation:grFlow 3.6s linear infinite}
+    @keyframes grFlow{to{stroke-dashoffset:-374}}
+    .gr-car{filter:url(#grGlow)}
+    .gr-site-glow{animation:grSiteGlow 3s ease-in-out infinite}
+    @keyframes grSiteGlow{0%,100%{opacity:.18}50%{opacity:.4}}
+    @media (prefers-reduced-motion:reduce){
+      .gr-flow{animation:none;opacity:0;stroke-dasharray:0}
+      .gr-car{display:none}
+      .gr-site-glow{animation:none;opacity:.25}
+    }
+  </style>
+</defs>
+
+<rect width="1000" height="620" fill="url(#grBg)"/>
+<rect width="1000" height="620" fill="url(#grGrid)"/>
+<g fill="none" stroke="#8fb4d8" stroke-opacity=".07" stroke-width="1">
+  <path d="M-20 70C160 34 340 96 500 78s320-52 540-20"/>
+  <path d="M-20 560C170 526 340 584 500 566s320-52 540-26"/>
+</g>
+
+<!-- river -->
+<path d="M-20 336C180 316 340 352 500 340c160-12 330-40 520-26" fill="none" stroke="url(#grRiver)" stroke-width="26" stroke-linecap="round"/>
+<text x="118" y="322" font-size="16" font-weight="700" fill="#a9c0d8" paint-order="stroke" stroke="#050f1d" stroke-width="3.5">천안천</text>
+
+<!-- roads -->
+<g fill="none" stroke-linecap="round">
+  <path d="M286 -20C320 110 356 240 384 316c26 70 44 190 52 330" stroke="#162a44" stroke-width="24"/>
+  <path d="M286 -20C320 110 356 240 384 316c26 70 44 190 52 330" stroke="#28496f" stroke-width="1.6" stroke-dasharray="12 12" opacity=".6"/>
+  <path d="M-20 556C180 540 420 528 640 514c120-8 250-14 390-20" stroke="#162a44" stroke-width="26"/>
+  <path d="M-20 556C180 540 420 528 640 514c120-8 250-14 390-20" stroke="#28496f" stroke-width="1.6" stroke-dasharray="12 12" opacity=".6"/>
+  <path d="M452 356C540 352 620 340 690 318c30-10 58-16 86-16" stroke="#162a44" stroke-width="13"/>
+</g>
+<text x="214" y="132" font-size="17" font-weight="700" fill="#a9c0d8" paint-order="stroke" stroke="#050f1d" stroke-width="3.5">변영대로</text>
+<text x="112" y="544" font-size="17" font-weight="700" fill="#a9c0d8" paint-order="stroke" stroke="#050f1d" stroke-width="3.5">21번 국도</text>
+
+<!-- bridge -->
+<g>
+  <path d="M436 320l30 22" stroke="#e6cf9b" stroke-opacity=".8" stroke-width="7" stroke-linecap="round"/>
+</g>
+
+<!-- site -->
+<g>
+  <path d="M604 356 724 336 796 388 782 470 662 492 594 434Z" fill="url(#grSite)" stroke="#e6cf9b" stroke-opacity=".7" stroke-width="1.8"/>
+  <text x="620" y="392" font-size="23" font-weight="800" fill="#f6e5bd" paint-order="stroke" stroke="#050f1d" stroke-width="5" stroke-linejoin="round">휴대지구 1BL</text>
+  
+  <circle class="gr-site-glow" cx="700" cy="416" r="36" fill="#e6cf9b" opacity=".2" filter="url(#grGlow)"/>
+  <circle cx="700" cy="416" r="11" fill="url(#grGold)" stroke="#fff8e6" stroke-width="2.2"/>
+  <text x="700" y="472" font-size="16" font-weight="800" fill="#ffeec4" text-anchor="middle" paint-order="stroke" stroke="#050f1d" stroke-width="4.5" stroke-linejoin="round">SITE · 공동 1블럭</text>
+</g>
+
+<!-- station -->
+<g>
+  <circle cx="382" cy="196" r="12.5" fill="#050f1d" stroke="#e6cf9b" stroke-width="4.4"/>
+  <circle cx="382" cy="196" r="4" fill="#e6cf9b"/>
+  <path d="M394 196h18" stroke="#e6cf9b" stroke-opacity=".6" stroke-width="1.6"/>
+  <rect x="412" y="174" width="236" height="44" rx="13" fill="url(#grPill)" stroke="#c9a45c" stroke-opacity=".55" stroke-width="1.3"/>
+  <text x="530" y="203" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle">KTX 천안아산역</text>
+  <text x="412" y="242" font-size="16" font-weight="700" fill="#cfe2ff" paint-order="stroke" stroke="#050f1d" stroke-width="3.5">1호선 아산역 환승</text>
+</g>
+
+<!-- landmarks -->
+<g>
+  <circle cx="176" cy="188" r="4.5" fill="#7f97b3"/><text x="188" y="194" font-size="16" font-weight="700" fill="#a9c0d8" paint-order="stroke" stroke="#050f1d" stroke-width="3.5">모다아울렛</text>
+  <circle cx="176" cy="232" r="4.5" fill="#7f97b3"/><text x="188" y="238" font-size="16" font-weight="700" fill="#a9c0d8" paint-order="stroke" stroke="#050f1d" stroke-width="3.5">갤러리아백화점</text>
+  <circle cx="176" cy="276" r="4.5" fill="#7f97b3"/><text x="188" y="282" font-size="16" font-weight="700" fill="#a9c0d8" paint-order="stroke" stroke="#050f1d" stroke-width="3.5">이마트 트레이더스</text>
+  <circle cx="508" cy="146" r="4.5" fill="#7f97b3"/><text x="520" y="152" font-size="16" font-weight="700" fill="#a9c0d8" paint-order="stroke" stroke="#050f1d" stroke-width="3.5">요진Y시티</text>
+  <circle cx="884" cy="252" r="5.5" fill="#0a1a30" stroke="#9dc0f0" stroke-width="2.8"/><text x="898" y="258" font-size="16" font-weight="700" fill="#cfe2ff" paint-order="stroke" stroke="#050f1d" stroke-width="3.5">쌍용역</text>
+  <circle cx="130" cy="404" r="4.5" fill="#7f97b3"/><text x="142" y="410" font-size="16" font-weight="700" fill="#a9c0d8" paint-order="stroke" stroke="#050f1d" stroke-width="3.5">장재리</text>
+  <circle cx="240" cy="594" r="5.5" fill="#0a1a30" stroke="#9dc0f0" stroke-width="2.8"/><text x="254" y="600" font-size="16" font-weight="700" fill="#cfe2ff" paint-order="stroke" stroke="#050f1d" stroke-width="3.5">배방역</text>
+</g>
+
+<!-- 견본주택 -->
+<g>
+  <rect x="792" y="92" width="170" height="62" rx="13" fill="url(#grPill)" stroke="#c9a45c" stroke-opacity=".7" stroke-width="1.4"/>
+  <text x="877" y="118" font-size="17" font-weight="700" fill="#e6cf9b" text-anchor="middle">견본주택</text>
+  <text x="877" y="140" font-size="13.5" font-weight="700" fill="#a9c0d8" text-anchor="middle">천안 서북구 불당동 1413</text>
+  <path d="M866 154c-10 24-26 48-44 70" fill="none" stroke="#c9a45c" stroke-opacity=".4" stroke-width="1.3" stroke-dasharray="6 6"/>
+</g>
+
+<!-- route -->
+<use href="#grRoute" fill="none" stroke="#e6cf9b" stroke-opacity=".18" stroke-width="11" stroke-linecap="round"/>
+<use href="#grRoute" fill="none" stroke="url(#grGold)" stroke-width="3.2" stroke-linecap="round"/>
+<use href="#grRoute" fill="none" stroke="#fff6df" stroke-width="3.8" stroke-linecap="round" class="gr-flow" opacity=".85"/>
+
+<!-- car -->
+<g class="gr-car">
+  <animateMotion dur="7s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;0.86;1" calcMode="linear">
+    <mpath href="#grRoute"/>
+  </animateMotion>
+  <animate attributeName="opacity" values="1;1;1;0;0;1" keyTimes="0;0.8;0.86;0.9;0.96;1" dur="7s" repeatCount="indefinite"/>
+  <circle cx="0" cy="0" r="16" fill="#ffd98a" opacity=".22"/>
+  <rect x="-14" y="-8.6" width="28" height="17.2" rx="6.6" fill="#f7e6bf" stroke="#8a6c2f" stroke-width="1.1"/>
+  <path d="M-5.6 -7.6h7.4l3.6 5.4h-11z" fill="#23405f"/>
+  <path d="M3.6 -7.6h4.6l3.6 5.4H5.6z" fill="#23405f"/>
+  <circle cx="-7.4" cy="9" r="2.9" fill="#16283f"/>
+  <circle cx="7.4" cy="9" r="2.9" fill="#16283f"/>
+  <circle cx="14" cy="0" r="2.2" fill="#fff3d0"/>
+</g>
+
+<g opacity=".7">
+  <path d="M944 470v40" stroke="#8fb4d8" stroke-opacity=".45" stroke-width="1.2"/>
+  <path d="M944 458l8.5 19h-17Z" fill="#e6cf9b"/>
+  <text x="944" y="534" font-size="14" font-weight="700" fill="#a9c0d8" text-anchor="middle">N</text>
+</g>
+</svg>
+
+      </div>
+      <figcaption class="mapcard__cap">약도 · SITE가 현장(아산 배방 휴대지구 공동 1BL)입니다. 견본주택은 천안 서북구 불당동 1413번지입니다.</figcaption>
     </figure>
 
     <div class="visit">
@@ -728,6 +1027,7 @@
     <img id="zoomImg" src="" alt="">
     <figcaption id="zoomCap"></figcaption>
   </figure>
+  <button class="zoombtn" type="button" data-zoom-toggle aria-pressed="false">확대 2×</button>
 </div>
 
 <!-- modal: video -->
@@ -743,6 +1043,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="qa.js?v=9"></script>
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>
