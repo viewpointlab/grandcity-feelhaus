@@ -190,11 +190,14 @@
     if (!n) return null;
     var best = null, bestScore = 0;
     DATA.forEach(function (d) {
-      var score = 0;
+      var score = 0, hits = 0;
       d.k.forEach(function (kw) {
         var k = norm(kw);
-        if (k && n.indexOf(k) > -1) score += Math.max(2, k.length) * (k.length >= 3 ? 1.6 : 1);
+        if (k.length < 2 || n.indexOf(k) < 0) return;
+        hits++;
+        score += k.length >= 4 ? 6 : (k.length === 3 ? 4.5 : 3);
       });
+      if (hits > 1) score += (hits - 1) * 1.5;
       // question text overlap
       var qn = norm(d.q);
       if (qn.indexOf(n) > -1 && n.length >= 3) score += 4;
@@ -277,6 +280,7 @@
   function toggleChat(open) {
     var isOpen = typeof open === 'boolean' ? open : !chat.classList.contains('is-open');
     chat.classList.toggle('is-open', isOpen);
+    document.body.classList.toggle('chat-open', isOpen);
     btn.setAttribute('aria-expanded', String(isOpen));
     chat.setAttribute('aria-hidden', String(!isOpen));
     if (isOpen) {

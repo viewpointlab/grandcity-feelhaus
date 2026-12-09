@@ -121,7 +121,7 @@ sup{font-size:.6em;vertical-align:super;line-height:0}
 .hero__veil{
   position:absolute;inset:0;
   background:
-    linear-gradient(180deg,rgba(5,12,24,.86) 0%,rgba(5,12,24,.24) 26%,rgba(5,12,24,.1) 44%,rgba(5,12,24,.86) 74%,#050c18 100%),
+    linear-gradient(180deg,rgba(5,12,24,.88) 0%,rgba(5,12,24,.28) 26%,rgba(5,12,24,.2) 44%,rgba(5,12,24,.9) 72%,#050c18 100%),
     linear-gradient(96deg,rgba(5,12,24,.72) 0%,rgba(5,12,24,.12) 58%);
 }
 .hero__in{position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto;padding:0 var(--pad)}
@@ -495,6 +495,8 @@ sup{font-size:.6em;vertical-align:super;line-height:0}
   border-radius:16px 16px 0 0;overflow:hidden;
 }
 .chat.is-open{transform:translateY(0);visibility:visible}
+body.chat-open .chatbtn{opacity:0;pointer-events:none;transform:scale(.9)}
+.chatbtn{transition:transform .18s,opacity .2s}
 .chat__hd{
   background:var(--navy-800);color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex:0 0 auto;
 }
