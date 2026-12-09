@@ -35,7 +35,7 @@
   window.addEventListener('scroll', onScroll, { passive: true });
 
   /* smooth anchor offset */
-  document.documentElement.style.scrollPaddingTop = 'calc(var(--hdr) + 14px)';
+  document.documentElement.style.scrollPaddingTop = 'calc(var(--hdr) + 24px)';
 
   /* ---------- header scrollspy (rounded pill current section) ---------- */
   var NAV_SECTIONS = [

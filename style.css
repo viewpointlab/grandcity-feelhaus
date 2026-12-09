@@ -765,8 +765,8 @@ body.chat-open .chatbtn{opacity:0;pointer-events:none;transform:scale(.9)}
 .float{display:none}
 @media(min-width:900px){
   .float{
-    position:fixed;right:26px;bottom:86px;z-index:76;display:flex;flex-direction:column;
-    align-items:flex-end;gap:9px;transition:opacity .2s,transform .2s;
+    position:fixed;right:24px;bottom:calc(26px + 52px);z-index:76;display:flex;flex-direction:column;
+    align-items:flex-end;gap:8px;transition:opacity .2s,transform .2s;
   }
 }
 .float__call{
@@ -783,7 +783,7 @@ body.chat-open .chatbtn{opacity:0;pointer-events:none;transform:scale(.9)}
 .float__txt em{display:block;font-style:normal;font-size:10.5px;font-weight:700;opacity:.7;margin-top:2px}
 .float__btn{
   border-radius:999px;background:var(--navy-800);color:#fff;font-size:12.5px;font-weight:700;
-  padding:11px 18px;box-shadow:0 10px 26px rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.12);
+  padding:11px 18px;box-shadow:0 10px 26px rgba(0,0,0,.22);border:1px solid rgba(201,164,92,.45);
   transition:transform .18s,background .18s;
 }
 .float__btn:hover{transform:translateY(-1px);background:var(--navy-700)}
@@ -793,6 +793,11 @@ body.chat-open .float{opacity:0;pointer-events:none;transform:translateY(6px)}
 
 /* ---------- smart card ---------- */
 .scardwrap{margin-top:38px}
+@media(min-width:900px){
+  .scardwrap{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:48px;align-items:center}
+  .scardwrap__hd{margin-bottom:0}
+  .scardwrap .scard{max-width:none}
+}
 .scardwrap__hd{margin-bottom:16px}
 .scardwrap__hd .h3{margin:6px 0 6px}
 .scardwrap__p{font-size:13px;color:var(--ink-2);line-height:1.7}
