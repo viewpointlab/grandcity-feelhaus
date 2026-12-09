@@ -5,6 +5,25 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
   var PHONE = '1533-9245';
+  var SITE = 'https://viewpointlab.github.io/grandcity-feelhaus/';
+
+  /* ---------- smart card config (담당자 성함·직통번호만 여기서 바꾸면 됩니다) ---------- */
+  var CARD = {
+    org: '천안아산역 그랑시티 필하우스 분양상담실',
+    name: '분양상담실',
+    title: '천안아산역 그랑시티 필하우스 담당',
+    tel: '1533-9245',
+    sms: '1533-9245'
+  };
+  var telDigits = function (s) { return String(s).replace(/[^0-9]/g, ''); };
+  (function renderCard() {
+    $$('[data-card-org]').forEach(function (el) { el.textContent = CARD.org; });
+    $$('[data-card-name]').forEach(function (el) { el.textContent = CARD.name; });
+    $$('[data-card-title]').forEach(function (el) { el.textContent = CARD.title; });
+    $$('[data-card-tel]').forEach(function (el) { el.textContent = CARD.tel; });
+    $$('[data-card-call]').forEach(function (a) { a.href = 'tel:' + telDigits(CARD.tel); });
+    $$('[data-card-sms]').forEach(function (a) { a.href = 'sms:' + telDigits(CARD.sms); });
+  })();
 
   /* ---------- header ---------- */
   var hdr = $('#hdr');
@@ -16,11 +35,37 @@
   window.addEventListener('scroll', onScroll, { passive: true });
 
   /* smooth anchor offset */
-  document.documentElement.style.scrollPaddingTop = 'calc(var(--hdr) + 8px)';
+  document.documentElement.style.scrollPaddingTop = 'calc(var(--hdr) + 14px)';
+
+  /* ---------- header scrollspy (rounded pill current section) ---------- */
+  var NAV_SECTIONS = [
+    ['top', 'top'], ['numbers', 'top'], ['quick', 'top'], ['summary', 'summary'],
+    ['location', 'location'], ['site', 'site'], ['community', 'community'],
+    ['unit', 'unit'], ['price', 'price'], ['visit', 'visit']
+  ];
+  var navLinks = $$('.hdr__nav a[data-spy]');
+  var spyTick = false;
+  function spy() {
+    spyTick = false;
+    var off = (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hdr'), 10) || 80) + 60;
+    var y = window.scrollY + off;
+    var cur = 'top';
+    NAV_SECTIONS.forEach(function (pair) {
+      var el = document.getElementById(pair[0]);
+      if (el && el.offsetTop <= y) cur = pair[1];
+    });
+    navLinks.forEach(function (a) {
+      a.classList.toggle('is-cur', a.getAttribute('data-spy') === cur);
+    });
+  }
+  window.addEventListener('scroll', function () {
+    if (!spyTick) { spyTick = true; requestAnimationFrame(spy); }
+  }, { passive: true });
+  spy();
 
   /* ---------- reveal ---------- */
   if ('IntersectionObserver' in window) {
-    var targets = $$('.sec__head, .shot, .prem, .facts, .com, .com__extra, .unit, .tabs, .price, .tblwrap, .pay, .video, .visit, .callband, .contact, .spec, .dong');
+    var targets = $$('.sec__head, .shot, .prem, .facts, .com, .com__extra, .unit, .tabs, .price, .tblwrap, .pay, .video, .visit, .callband, .contact, .spec, .dong, .nums, .qnav, .scardwrap');
     targets.forEach(function (el) { el.classList.add('rv'); });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -90,10 +135,54 @@
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
-      var open = $('.modal.is-open'); if (open) closeModal(open);
+      var open = $('.modal.is-open');
+      if (open) {
+        var hide = $('#joinHide');
+        if (open.id === 'modalJoin' && hide && hide.checked) storeJoinHide();
+        closeModal(open);
+      }
       if (chat.classList.contains('is-open')) toggleChat(false);
     }
   });
+
+  /* ---------- interest popup (auto + button) ---------- */
+  var JOIN_KEY = 'gcJoinHideUntil';
+  function joinHidden() {
+    try { var v = localStorage.getItem(JOIN_KEY); return !!v && Date.now() < parseInt(v, 10); } catch (e) { return false; }
+  }
+  function storeJoinHide() {
+    try { localStorage.setItem(JOIN_KEY, String(Date.now() + 24 * 60 * 60 * 1000)); } catch (e) {}
+  }
+  function openJoin() {
+    var open = $('.modal.is-open');
+    if (open) closeModal(open);
+    openModal('modalJoin');
+  }
+  $$('[data-reg-open]').forEach(function (b) { b.addEventListener('click', openJoin); });
+  $$('[data-card-open]').forEach(function (b) {
+    b.addEventListener('click', function () { openModal('modalCard'); });
+  });
+  $$('[data-chat-open]').forEach(function (b) {
+    b.addEventListener('click', function () { toggleChat(true); });
+  });
+  $$('[data-join-close]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var hide = $('#joinHide');
+      if (hide && hide.checked) storeJoinHide();
+      closeModal($('#modalJoin'));
+    });
+  });
+  $$('#modalJoin [data-modal-close]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var hide = $('#joinHide');
+      if (hide && hide.checked) storeJoinHide();
+    });
+  });
+  if (!joinHidden() && location.hash.indexOf('#contact') !== 0) {
+    setTimeout(function () {
+      if (!$('.modal.is-open') && !document.body.classList.contains('chat-open')) openJoin();
+    }, 1100);
+  }
 
   /* ---------- image zoom ---------- */
   document.addEventListener('click', function (e) {
@@ -121,6 +210,73 @@
     });
   }
 
+  function formatTel() {
+    var v = this.value.replace(/[^0-9]/g, '').slice(0, 11);
+    if (v.length >= 10) v = v.replace(/(\d{3})(\d{3,4})(\d{4})/, '$1-$2-$3');
+    else if (v.length > 6) v = v.replace(/(\d{2,3})(\d{3,4})(\d+)/, '$1-$2-$3');
+    this.value = v;
+  }
+
+  /* ---------- popup join form ---------- */
+  var jf = $('#joinForm');
+  if (jf) {
+    jf.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = $('#jName').value.trim();
+      var tel = $('#jTel').value.replace(/[^0-9]/g, '');
+      var type = $('#jType').value;
+      var agree = $('#jAgree').checked;
+      var err = $('#joinErr');
+      if (name.length < 1) { err.textContent = '성함을 입력해 주세요.'; $('#jName').focus(); return; }
+      if (tel.length < 9 || tel.length > 11) { err.textContent = '연락처를 정확히 입력해 주세요. (예: 010-0000-0000)'; $('#jTel').focus(); return; }
+      if (!agree) { err.textContent = '개인정보 수집·이용에 동의해 주세요.'; $('#jAgree').focus(); return; }
+      err.textContent = '';
+      $('#regDoneP').innerHTML =
+        '<b>' + esc(name) + '</b>님, 남겨주신 내용을 확인했습니다.<br>관심 타입 <b>' + esc(type) + '</b> · 대표번호 <b>1533-9245</b>로 바로 안내드립니다.';
+      jf.reset();
+      closeModal($('#modalJoin'));
+      openModal('modalReg');
+    });
+    $('#jTel').addEventListener('input', formatTel);
+  }
+
+  /* ---------- smart card actions ---------- */
+  var toastEl = $('#toast'), toastTimer = null;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 2600);
+  }
+  function fallbackCopy() {
+    var ta = document.createElement('textarea');
+    ta.value = SITE;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('링크가 복사되었습니다.'); }
+    catch (e) { toast('주소창의 링크를 복사해 주세요.'); }
+    document.body.removeChild(ta);
+  }
+  function copyLink() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(SITE).then(function () { toast('링크가 복사되었습니다. 붙여넣기로 공유하세요.'); }, fallbackCopy);
+    } else fallbackCopy();
+  }
+  $$('[data-card-copy]').forEach(function (b) { b.addEventListener('click', copyLink); });
+  $$('[data-card-share]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var data = {
+        title: '천안아산역 그랑시티 필하우스',
+        text: '천안아산역 그랑시티 필하우스 분양 문의 1533-9245',
+        url: SITE
+      };
+      if (navigator.share) { navigator.share(data).catch(function () {}); }
+      else copyLink();
+    });
+  });
+
   /* ---------- contact form ---------- */
   var form = $('#regForm');
   if (form) {
@@ -145,12 +301,7 @@
       openModal('modalReg');
       form.reset();
     });
-    $('#fTel').addEventListener('input', function () {
-      var v = this.value.replace(/[^0-9]/g, '').slice(0, 11);
-      if (v.length >= 10) v = v.replace(/(\d{3})(\d{3,4})(\d{4})/, '$1-$2-$3');
-      else if (v.length > 6) v = v.replace(/(\d{2,3})(\d{3,4})(\d+)/, '$1-$2-$3');
-      this.value = v;
-    });
+    $('#fTel').addEventListener('input', formatTel);
   }
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {

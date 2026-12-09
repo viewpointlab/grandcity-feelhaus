@@ -18,7 +18,7 @@
 <meta name="twitter:image" content="https://viewpointlab.github.io/grandcity-feelhaus/og.jpg">
 <link rel="canonical" href="https://viewpointlab.github.io/grandcity-feelhaus/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a1526'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23c9a45c' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -26,26 +26,30 @@
 <header class="hdr" id="hdr">
   <div class="hdr__in">
     <a class="brand" href="#top" aria-label="천안아산역 그랑시티 필하우스">
-      <span class="brand__sub">천안아산역</span>
-      <span class="brand__name">그랑시티 <b>필하우스</b></span>
+      <span class="brand__mark" aria-hidden="true">G</span>
+      <span class="brand__txt">
+        <span class="brand__sub">천안아산역</span>
+        <span class="brand__name">그랑시티 <b>필하우스</b></span>
+      </span>
     </a>
     <nav class="hdr__nav" aria-label="주요 메뉴">
-      <a href="#summary">사업개요</a>
-      <a href="#location">입지·프리미엄</a>
-      <a href="#site">단지배치</a>
-      <a href="#community">커뮤니티</a>
-      <a href="#unit">평면도</a>
-      <a href="#price">분양가</a>
-      <a href="#visit">오시는 길</a>
+      <a href="#top" data-spy="top" class="is-cur">홈</a>
+      <a href="#summary" data-spy="summary">사업개요</a>
+      <a href="#location" data-spy="location">입지·프리미엄</a>
+      <a href="#site" data-spy="site">단지배치</a>
+      <a href="#community" data-spy="community">커뮤니티</a>
+      <a href="#unit" data-spy="unit">평면도</a>
+      <a href="#price" data-spy="price">분양가</a>
+      <a href="#visit" data-spy="visit">오시는 길</a>
     </nav>
     <div class="hdr__act">
-      <a class="tel" href="tel:15339245">
-        <span class="tel__ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3h2.2l1.6 4-2 1.4a12 12 0 0 0 5.2 5.2l1.4-2 4 1.6v2.2a2.6 2.6 0 0 1-2.9 2.6A15.6 15.6 0 0 1 4 6.1 2.6 2.6 0 0 1 6.6 3Z"/></svg>
+      <a class="callpill callpill--hdr" href="tel:15339245" aria-label="1533-9245 바로상담 전화걸기">
+        <span class="callpill__ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3h2.2l1.6 4-2 1.4a12 12 0 0 0 5.2 5.2l1.4-2 4 1.6v2.2a2.6 2.6 0 0 1-2.9 2.6A15.6 15.6 0 0 1 4 6.1 2.6 2.6 0 0 1 6.6 3Z"/></svg>
         </span>
-        <span class="tel__num">1533-9245</span>
+        <span class="callpill__txt"><em>분양 문의</em><b>1533-9245</b></span>
       </a>
-      <a class="btn btn--gold hdr__reg" href="#contact">관심고객 등록</a>
+      <button class="btn btn--gold hdr__reg" type="button" data-reg-open>관심고객 등록</button>
     </div>
   </div>
 </header>
@@ -59,24 +63,84 @@
   </div>
   <div class="hero__veil"></div>
   <div class="hero__in">
-    <p class="eyebrow">충남 아산 배방 휴대지구 공동 1BL</p>
-    <h1 class="hero__title">
-      <span class="hero__t1">천안아산역</span>
-      <span class="hero__t2">그랑시티 <b>필하우스</b></span>
+    <p class="hero__badge"><span class="hero__dot" aria-hidden="true"></span>분양 문의 접수중 · 아산 배방 휴대지구 1BL</p>
+    <h1 class="hero__big">
+      <span class="hero__big1">KTX 차량 5분,</span>
+      <span class="hero__big2">4억대 신축</span>
     </h1>
-    <p class="hero__lead">약 4,500세대 아산 배방휴대지구의 첫 아파트.<br>KTX 천안아산역 생활권, 전용 84·103㎡ 총 1,534세대.</p>
-    <ul class="hero__nums">
-      <li><b>1,534</b><span>총 세대수</span></li>
-      <li><b>84·103</b><span>전용면적(㎡)</span></li>
-      <li><b>5분</b><span>KTX 천안아산역</span></li>
-      <li><b>4레인</b><span>실내수영장 20m</span></li>
+    <p class="hero__lead">
+      약 4,500세대 신도시의 첫 아파트, <b>천안아산역 그랑시티 필하우스</b><br>
+      전용 84·103㎡ · 총 1,534세대 · 전용 84㎡ 공급가 <b>4억 5,330만원부터</b>
+    </p>
+    <a class="callpill callpill--hero" href="tel:15339245" aria-label="1533-9245 바로상담 전화걸기">
+      <span class="callpill__ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3h2.2l1.6 4-2 1.4a12 12 0 0 0 5.2 5.2l1.4-2 4 1.6v2.2a2.6 2.6 0 0 1-2.9 2.6A15.6 15.6 0 0 1 4 6.1 2.6 2.6 0 0 1 6.6 3Z"/></svg>
+      </span>
+      <span class="callpill__txt">
+        <em>분양 문의 · 24시간 상담</em>
+        <b>1533-9245</b>
+        <small>탭하면 바로 전화가 연결됩니다</small>
+      </span>
+    </a>
+    <ul class="hero__badges">
+      <li><b>1,534</b>세대</li>
+      <li>지하2~지상28층 · <b>14</b>개동</li>
+      <li>입주예정 <b>2029.8</b></li>
+      <li>세대당 주차 <b>1.45</b>대</li>
     </ul>
     <div class="hero__cta">
-      <a class="btn btn--gold btn--lg" href="#contact">관심고객 등록</a>
+      <button class="btn btn--gold btn--lg" type="button" data-reg-open>관심고객 등록</button>
       <button class="btn btn--line btn--lg" type="button" data-video-open>홍보영상 보기</button>
+      <button class="btn btn--line btn--lg" type="button" data-card-open>스마트 명함</button>
     </div>
   </div>
-  <a class="hero__scroll" href="#summary" aria-label="아래로">SCROLL<span></span></a>
+  <a class="hero__scroll" href="#numbers" aria-label="아래로">SCROLL<span></span></a>
+</section>
+
+<!-- NUMBERS -->
+<section class="sec sec--navy" id="numbers">
+  <div class="wrap">
+    <header class="sec__head sec__head--light">
+      <p class="eyebrow">BY THE NUMBERS</p>
+      <h2 class="sec__title">숫자로 보는 필하우스</h2>
+      <p class="sec__sub">분양가부터 입주 시기까지, 먼저 확인해야 할 숫자만 모았습니다.</p>
+    </header>
+    <div class="nums">
+      <div class="num"><b>1,534</b><span>총 세대수</span><em>분양 1,380 · 임대 154</em></div>
+      <div class="num"><b>4억 5,330<span class="num__u">만원~</span></b><span>전용 84㎡ 공급가</span><em>103㎡ 5억 3,840만원~</em></div>
+      <div class="num"><b>5<span class="num__u">분</span></b><span>KTX 천안아산역</span><em>차량 약 2.6km</em></div>
+      <div class="num"><b>28<span class="num__u">층</span></b><span>지하2~지상28층</span><em>14개동 · 남향 중심 배치</em></div>
+      <div class="num"><b>2029.8</b><span>입주예정</span><em>중도금 6회 분납</em></div>
+      <div class="num"><b>1.45<span class="num__u">대</span></b><span>세대당 주차</span><em>총 2,245대</em></div>
+      <div class="num"><b>4<span class="num__u">레인</span></b><span>20m 실내수영장</span><em>수심 1.2~1.5m</em></div>
+      <div class="num"><b>14<span class="num__u">종</span></b><span>커뮤니티</span><em>피트니스·도서관·게스트하우스</em></div>
+    </div>
+    <div class="nums__cta">
+      <button class="btn btn--gold btn--lg" type="button" data-reg-open>관심고객 등록</button>
+      <a class="btn btn--line btn--lg" href="tel:15339245">1533-9245 바로상담</a>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK NAV -->
+<section class="sec sec--cream" id="quick">
+  <div class="wrap">
+    <header class="sec__head">
+      <p class="eyebrow eyebrow--dark">QUICK MENU</p>
+      <h2 class="sec__title">궁금한 것부터 골라보세요</h2>
+      <p class="sec__sub">필요한 항목만 눌러 바로 확인하실 수 있습니다.</p>
+    </header>
+    <div class="qnav">
+      <a class="qcard" href="#summary"><i>01</i><b>사업개요</b><span>규모·면적·입주 시기</span></a>
+      <a class="qcard" href="#location"><i>02</i><b>입지·교통</b><span>KTX·GTX·개발호재</span></a>
+      <a class="qcard" href="#unit"><i>03</i><b>평면도</b><span>84A~D · 103A·B</span></a>
+      <a class="qcard" href="#price"><i>04</i><b>분양가</b><span>공급가·납부일정</span></a>
+      <a class="qcard" href="#community"><i>05</i><b>커뮤니티</b><span>수영장 포함 14종</span></a>
+      <a class="qcard" href="#video"><i>06</i><b>홍보영상</b><span>3분으로 보는 단지</span></a>
+      <button class="qcard qcard--ai" type="button" data-chat-open><i>07</i><b>24시간 AI 상담</b><span>자주 묻는 질문 41개</span></button>
+      <button class="qcard qcard--gold" type="button" data-reg-open><i>08</i><b>관심고객 등록</b><span>분양가·방문 일정 안내</span></button>
+    </div>
+  </div>
 </section>
 
 <!-- SUMMARY -->
@@ -418,6 +482,36 @@
       <a href="tel:15339245">1533-9245</a>
     </div>
 
+    <!-- SMART CARD -->
+    <div class="scardwrap" id="smartcard">
+      <div class="scardwrap__hd">
+        <p class="eyebrow eyebrow--dark">MOBILE SMART CARD</p>
+        <h3 class="h3 h3--sm">담당자 스마트 명함</h3>
+        <p class="scardwrap__p">아래 명함의 버튼으로 전화·문자·공유가 바로 연결됩니다.</p>
+      </div>
+      <article class="scard">
+        <header class="scard__top">
+          <span class="scard__logo" aria-hidden="true">G</span>
+          <div class="scard__who">
+            <p class="scard__org" data-card-org>천안아산역 그랑시티 필하우스 분양상담실</p>
+            <p class="scard__proj">분양 문의 · 24시간 AI 상담</p>
+          </div>
+        </header>
+        <div class="scard__body">
+          <p class="scard__name" data-card-name>분양상담실</p>
+          <p class="scard__title" data-card-title>천안아산역 그랑시티 필하우스 담당</p>
+          <p class="scard__tel" data-card-tel>1533-9245</p>
+          <p class="scard__meta">대표번호 · 탭하면 바로 연결됩니다</p>
+        </div>
+        <div class="scard__act">
+          <a class="scard__btn scard__btn--call" href="tel:15339245" data-card-call>☎ 전화 걸기</a>
+          <a class="scard__btn" href="sms:15339245" data-card-sms>문자 상담</a>
+          <button class="scard__btn" type="button" data-card-copy>링크 복사</button>
+          <button class="scard__btn" type="button" data-card-share>공유하기</button>
+        </div>
+      </article>
+    </div>
+
     <!-- CONTACT FORM -->
     <div class="contact" id="contact">
       <div class="contact__in">
@@ -472,10 +566,23 @@
   </div>
 </footer>
 
+<!-- floating stack (desktop) -->
+<div class="float" aria-label="빠른 상담">
+  <a class="float__call" href="tel:15339245">
+    <span class="float__ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3h2.2l1.6 4-2 1.4a12 12 0 0 0 5.2 5.2l1.4-2 4 1.6v2.2a2.6 2.6 0 0 1-2.9 2.6A15.6 15.6 0 0 1 4 6.1 2.6 2.6 0 0 1 6.6 3Z"/></svg>
+    </span>
+    <span class="float__txt"><b>1533-9245</b><em>바로상담</em></span>
+  </a>
+  <button class="float__btn" type="button" data-reg-open>관심고객 등록</button>
+  <button class="float__btn float__btn--line" type="button" data-card-open>스마트 명함</button>
+</div>
+
 <!-- sticky bottom CTA (mobile) -->
 <div class="dock">
-  <a class="dock__call" href="tel:15339245"><span aria-hidden="true">☎</span> 전화 상담</a>
-  <a class="dock__reg" href="#contact">관심고객 등록</a>
+  <a class="dock__call" href="tel:15339245"><span aria-hidden="true">☎</span> 1533-9245 <em>바로상담</em></a>
+  <button class="dock__reg" type="button" data-reg-open>관심고객 등록</button>
+  <button class="dock__card" type="button" data-card-open>명함</button>
 </div>
 
 <!-- chat -->
@@ -490,7 +597,7 @@
   <header class="chat__hd">
     <div>
       <b>24시간 상담 챗봇</b>
-      <span>그랑시티 필하우스 · 자주 묻는 질문 39</span>
+      <span>그랑시티 필하우스 · 자주 묻는 질문 41</span>
     </div>
     <button type="button" class="chat__x" id="chatClose" aria-label="닫기">×</button>
   </header>
@@ -501,6 +608,88 @@
     <button type="submit" aria-label="보내기">↑</button>
   </form>
 </section>
+
+<!-- modal: join (관심고객 등록 팝업) -->
+<div class="modal" id="modalJoin" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="joinH">
+  <div class="modal__box modal__box--reg">
+    <button class="modal__x2" type="button" data-modal-close aria-label="닫기">×</button>
+    <p class="reg__eyebrow">INTEREST REGISTRATION</p>
+    <h3 id="joinH">관심고객 등록</h3>
+    <p class="reg__lead">성함과 연락처를 남겨 주시면 <b>분양가·평면·방문 일정</b>을 대표번호 <b>1533-9245</b>로 바로 안내해 드립니다.</p>
+    <form class="rform" id="joinForm" novalidate>
+      <div class="rform__row">
+        <label for="jName">성함</label>
+        <input id="jName" name="name" type="text" autocomplete="name" placeholder="성함" required>
+      </div>
+      <div class="rform__row">
+        <label for="jTel">연락처</label>
+        <input id="jTel" name="tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required>
+      </div>
+      <div class="rform__row">
+        <label for="jType">관심 타입</label>
+        <select id="jType" name="type">
+          <option value="84㎡ (84A)">84㎡ · 84A</option>
+          <option value="84㎡ (84B)">84㎡ · 84B</option>
+          <option value="84㎡ (84C)">84㎡ · 84C</option>
+          <option value="84㎡ (84D)">84㎡ · 84D</option>
+          <option value="103㎡ (103A)">103㎡ · 103A</option>
+          <option value="103㎡ (103B)">103㎡ · 103B</option>
+          <option value="미정">아직 미정</option>
+        </select>
+      </div>
+      <label class="rform__agree">
+        <input type="checkbox" id="jAgree" required>
+        <span>개인정보 수집·이용에 동의합니다. <em>(상담 목적, 상담 완료 시 파기)</em></span>
+      </label>
+      <p class="rform__err" id="joinErr" role="alert"></p>
+      <button class="btn btn--gold btn--lg btn--full" type="submit">관심고객 등록하기</button>
+    </form>
+    <div class="reg__or"><span>전화가 더 편하시면</span></div>
+    <a class="callpill callpill--mini" href="tel:15339245">
+      <span class="callpill__ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3h2.2l1.6 4-2 1.4a12 12 0 0 0 5.2 5.2l1.4-2 4 1.6v2.2a2.6 2.6 0 0 1-2.9 2.6A15.6 15.6 0 0 1 4 6.1 2.6 2.6 0 0 1 6.6 3Z"/></svg>
+      </span>
+      <span class="callpill__txt"><em>지금 바로 통화 연결</em><b>1533-9245</b></span>
+    </a>
+    <div class="reg__foot">
+      <label class="reg__hide"><input type="checkbox" id="joinHide"><span>오늘 하루 보지 않기</span></label>
+      <button class="reg__later" type="button" data-join-close>닫기</button>
+    </div>
+    <p class="reg__fine">※ 현재 접수는 전화 상담으로 운영되어, 입력하신 내용은 서버에 저장되지 않습니다.</p>
+  </div>
+</div>
+
+<!-- modal: smart card -->
+<div class="modal" id="modalCard" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cardH">
+  <div class="modal__box modal__box--card">
+    <button class="modal__x2" type="button" data-modal-close aria-label="닫기">×</button>
+    <p class="reg__eyebrow">MOBILE SMART CARD</p>
+    <h3 id="cardH" class="modal__cardh">담당자 스마트 명함</h3>
+    <article class="scard">
+      <header class="scard__top">
+        <span class="scard__logo" aria-hidden="true">G</span>
+        <div class="scard__who">
+          <p class="scard__org" data-card-org>천안아산역 그랑시티 필하우스 분양상담실</p>
+          <p class="scard__proj">분양 문의 · 24시간 AI 상담</p>
+        </div>
+      </header>
+      <div class="scard__body">
+        <p class="scard__name" data-card-name>분양상담실</p>
+        <p class="scard__title" data-card-title>천안아산역 그랑시티 필하우스 담당</p>
+        <p class="scard__tel" data-card-tel>1533-9245</p>
+        <p class="scard__meta">대표번호 · 탭하면 바로 연결됩니다</p>
+      </div>
+      <div class="scard__act">
+        <a class="scard__btn scard__btn--call" href="tel:15339245" data-card-call>☎ 전화 걸기</a>
+        <a class="scard__btn" href="sms:15339245" data-card-sms>문자 상담</a>
+        <button class="scard__btn" type="button" data-card-copy>링크 복사</button>
+        <button class="scard__btn" type="button" data-card-share>공유하기</button>
+      </div>
+    </article>
+    <button class="btn btn--gold btn--full" type="button" data-reg-open>관심고객 등록</button>
+    <button class="modal__close" type="button" data-modal-close>닫기</button>
+  </div>
+</div>
 
 <!-- modal: form done -->
 <div class="modal" id="modalReg" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="regDoneH">
@@ -533,7 +722,9 @@
   </div>
 </div>
 
-<script src="qa.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="qa.js?v=9"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
