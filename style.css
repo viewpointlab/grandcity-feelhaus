@@ -943,7 +943,7 @@ body.chat-open .float{opacity:0;pointer-events:none;transform:translateY(6px)}
    v11 — vector maps (입지 · 오시는 길) & high-resolution plans
    ============================================================ */
 .mapcard{
-  margin:0 0 10px;position:relative;border-radius:18px;overflow:hidden;
+  max-width:940px;margin:0 auto 10px;position:relative;border-radius:18px;overflow:hidden;
   background:radial-gradient(120% 130% at 22% 0%,#132e4d 0%,#0a1526 58%,#050d18 100%);
   border:1px solid rgba(201,164,92,.22);
   box-shadow:0 20px 44px rgba(5,12,24,.16);
